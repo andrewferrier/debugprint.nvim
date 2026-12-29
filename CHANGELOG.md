@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.3.0](https://github.com/andrewferrier/debugprint.nvim/compare/v7.2.0...v7.3.0) (2026-12-29)
+
+
+### Features
+
+* Implement pkg.json for Neovim - closes [#218](https://github.com/andrewferrier/debugprint.nvim/issues/218) ([d4766bc](https://github.com/andrewferrier/debugprint.nvim/commit/d4766bcb7660ff8451ff6eb842fd7f936ba318f1))
+
 ## [7.2.0](https://github.com/andrewferrier/debugprint.nvim/compare/v7.1.1...v7.2.0) (2026-12-29)
 
 
