@@ -1,5 +1,5 @@
 *debugprint.nvim.txt*
-                                           For NVIM    Last change: 2026-07-04
+                                           For NVIM    Last change: 2026-12-29
 
 ==============================================================================
 Table of Contents                          *debugprint.nvim-table-of-contents*
@@ -45,13 +45,14 @@ the language you’re editing.
 generation. It:
 
 - Supports 40 filetypes/programming languages out-of-the-box, including Python,
-    JavaScript/TypeScript, Java, C/C++ and |debugprint.nvim-more|. It can also be
+    JavaScript/TypeScript, Java, C/C++ and more
+    |debugprint.nvim-feature-comparison-with-similar-plugins|. It can also be
     extended to support other languages or customize existing ones <SHOWCASE.md>.
 - Includes reference information in each 'print line' such as file names, line
     numbers, a counter (which persists between NeoVim sessions), a timestamp (not
     added by default) and snippets of other lines to make it easier to
     cross-reference them in output. Each of these can be optionally disabled
-    |debugprint.nvim-globally| or on a per-filetype basis
+    globally |debugprint.nvim-other-options| or on a per-filetype basis
 <SHOWCASE.md#setting-display_-options-on-per-filetype-basis>.
 - Will highlight inserted lines to make them easier to find in your code (depends
     on mini.nvim <https://github.com/nvim-mini/mini.nvim/> or mini.hipatterns
@@ -60,19 +61,19 @@ generation. It:
     variable name under the cursor for some languages using Treesitter, or will
     prompt with a sensible default. It understands Treesitter embedded languages
     (e.g. JavaScript-in-HTML).
-- Provides |debugprint.nvim-keymappings| for normal, insert, visual, and
-    operator-pending modes. Supports dot-repeat
+- Provides keymappings |debugprint.nvim-keymappings-and-commands| for normal,
+    insert, visual, and operator-pending modes. Supports dot-repeat
 <https://jovicailic.org/2018/03/vim-the-dot-command/>. Can insert two
     'surrounding' lines at the same time.
 - Supports direct writing to NeoVim registers for batch insert of debugprint
     lines.
-- Provides |debugprint.nvim-commands| to delete or comment debugging lines added
-    to the current buffer, navigate between debugging lines with `[g`-style
-    keybindings, search for those lines in the current directory (project) using
-    fzf-lua <https://github.com/ibhagwan/fzf-lua>, telescope.nvim
-<https://github.com/nvim-telescope/telescope.nvim> or snacks.nvim
-<https://github.com/folke/snacks.nvim>, and add those lines to the quickfix
-    list.
+- Provides commands |debugprint.nvim-keymappings-and-commands| to delete or
+    comment debugging lines added to the current buffer, navigate between debugging
+    lines with `[g`-style keybindings, search for those lines in the current
+    directory (project) using fzf-lua <https://github.com/ibhagwan/fzf-lua>,
+    telescope.nvim <https://github.com/nvim-telescope/telescope.nvim> or
+    snacks.nvim <https://github.com/folke/snacks.nvim>, and add those lines to the
+    quickfix list.
 - Can optionally move to the inserted line (or not).
 
 
@@ -96,19 +97,19 @@ Example for `lazy.nvim` <https://github.com/folke/lazy.nvim>:
 >lua
     return {
         "andrewferrier/debugprint.nvim",
-    
+
         -- opts = { … },
-    
+
         dependencies = {
             "nvim-mini/mini.nvim",         -- Optional: Needed for line highlighting (full mini.nvim plugin)
                                              -- ... or ...
             "nvim-mini/mini.hipatterns",   -- Optional: Needed for line highlighting ('fine-grained' hipatterns plugin)
-    
+
             "ibhagwan/fzf-lua",              -- Optional: If you want to use the `:Debugprint search` command with fzf-lua
             "nvim-telescope/telescope.nvim", -- Optional: If you want to use the `:Debugprint search` command with telescope.nvim
             "folke/snacks.nvim",             -- Optional: If you want to use the `:Debugprint search` command with snacks.nvim
         },
-    
+
         lazy = false, -- Required to make line highlighting work before debugprint is first used
         version = "*", -- Remove if you DON'T want to use the stable version
     }
@@ -193,16 +194,16 @@ keymappings by default, but could be. This is all shown in the following table.
   Command      :Debugprint delete          Delete all debug print statements in the current buffer -
 
   Command      :Debugprint commenttoggle   Comment/uncomment all debug print statements in the     -
-                                           current buffer                                          
+                                           current buffer
 
   Command      :Debugprint resetcounter    Reset debug print persistent counter (only for built-in -
-                                           counter implementation)                                 
+                                           counter implementation)
 
   Command      :Debugprint search          Search for all debug print lines in the current         -
-                                           directory using fzf-lua, telescope.nvim or snacks.nvim  
+                                           directory using fzf-lua, telescope.nvim or snacks.nvim
 
   Command      :Debugprint qflist          Search for all debug print lines in the current         -
-                                           directory and populate quickfix list                    
+                                           directory and populate quickfix list
   --------------------------------------------------------------------------------------------------------------
 Each of the keymappings (except for 'surround' keys and insert modes) can also
 be prefixed with a register, see the showcase <SHOWCASE.md#register-usage> for
@@ -339,7 +340,7 @@ should be used.
 
 
 ==============================================================================
-9. Feature Comparison with Similar Plugins*debugprint.nvim-feature-comparison-with-similar-plugins*
+9. Feature Comparison with Similar Plugins *debugprint.nvim-feature-comparison-with-similar-plugins*
 
 (This table is quite wide, you may need to scroll horizontally)
 
@@ -347,115 +348,115 @@ should be used.
   Feature                    debugprint.nvim   timber.nvim   nvim-chainsaw     printer.nvim   refactoring.nvim   vim-printer   logsitter
   -------------------------- ----------------- ------------- ----------------- -------------- ------------------ ------------- -----------
   Include line numbers in    :+1:              :+1: (via     :+1: (via user    :+1:           :+1:               :x:           :+1:
-  log lines                                    user config)  config)                                                           
+  log lines                                    user config)  config)
 
   Include other location     :+1:              :x:           :+1: (via user    :+1:           :+1:               :x:           :+1:
-  information in log lines                                   config)                                                           
+  information in log lines                                   config)
 
   Language-derived location  :+1:              :x:           :x:               :x:            :x:                :x:           :x:
-  (for some filetypes) to                                                                                                      
-  resist line movement                                                                                                         
+  (for some filetypes) to
+  resist line movement
 
   Persistent location        :+1:              :x:           :x:               :x:            :x:                :x:           :x:
-  counter between NeoVim                                                                                                       
-  sessions                                                                                                                     
+  counter between NeoVim
+  sessions
 
   Print plain debug lines    :+1:              :+1: (via     :+1:              :x:            :+1:               :x:           :x:
-                                               user config)                                                                    
+                                               user config)
 
   Print variables using      :+1:              :+1:          :+1:              :x:            :+1:               :x:           :x:
-  treesitter                                                                                                                   
+  treesitter
 
   ‘Surround’ lines with      :+1:              :x:           :x:               :x:            :x:                :x:           :x:
-  debugging above and below                                                                                                    
+  debugging above and below
 
   Use treesitter to locate   (some languages)  :+1:          :+1:              :x:            :x:                :x:           :x:
-  log targets                                                                                                                  
+  log targets
 
   Use treesitter to          :x:               :+1:          :+1:              :x:            :x:                :x:           :x:
-  intelligently insert log                                                                                                     
-  lines                                                                                                                        
+  intelligently insert log
+  lines
 
   Enter                      :+1:              :x:           :x:               :x:            :x:                :x:           :x:
-  variables/expressions                                                                                                        
-  using prompts                                                                                                                
+  variables/expressions
+  using prompts
 
   Fallback to variables      :+1:              :x:           :+1:              :x:            :x:                :+1:          :x:
-  using current                                                                                                                
-  word/heuristic                                                                                                               
+  using current
+  word/heuristic
 
   Print variables using      :+1:              :+1:          :x:               :+1:           :x:                :x:           :x:
-  motions/operator                                                                                                             
+  motions/operator
 
   Add plain or variable      :+1:              :x:           :x:               :x::           :x:                :x:           :x:
-  debug lines in insert mode                                                                                                   
+  debug lines in insert mode
 
   Add variable debug lines   :+1:              :+1:          :+1:              :+1:           :+1:               :+1:          :x:
-  in visual mode                                                                                                               
+  in visual mode
 
   Keybindings to move to     :+1:              :x:           :x:               :x:            :x:                :x:           :x:
-  next/previous/first/last                                                                                                     
-  log line                                                                                                                     
+  next/previous/first/last
+  log line
 
   Print assertions           :x:               :+1: (via     :+1:              :x:            :x:                :x:           :x:
-                                               user config)                                                                    
+                                               user config)
 
   Print stack traces         :x:               :+1: (via     :+1:              :x:            :x:                :x:           :x:
-                                               user config)                                                                    
+                                               user config)
 
   Add time-tracking logic    (some languages)  :+1: (via     :+1:              :x:            :x:                :x:           :x:
-                                               user config)                                                                    
+                                               user config)
 
   Add debugging breakpoints  :x:               :+1: (via     :+1:              :x:            :x:                :x:           :x:
-                                               user config)                                                                    
+                                               user config)
 
   Print debug lines          :+1:              :+1:          :x:               (via global    :x:                :+1:          :x:
-  above/below current line                                                     config)                                         
+  above/below current line                                                     config)
 
   Supports dot-repeat        :+1:              :+1:          :+1:              :x:            :x:                :x:           :x:
 
   Can control whether to     :+1:              :x:           :x:               :x:            :x:                :x:           :x:
-  move to inserted lines                                                                                                       
+  move to inserted lines
 
   Clean up/delete all debug  :+1:              :+1:          :+1:              :x:            :x:                :x:           :x:
-  lines in buffer                                                                                                              
+  lines in buffer
 
   Comment/uncomment all      :+1:              :+1:          :x:               :x:            :x:                :x:           :x:
-  debug lines in buffer                                                                                                        
+  debug lines in buffer
 
   Comment/uncomment all      :+1:              :x:           :x:               :x:            :x:                :x:           :x:
-  debug lines in selected                                                                                                      
-  range                                                                                                                        
+  debug lines in selected
+  range
 
   Can put debugprint text    :+1:              :x:           :x:               :+1:           :x:                :x:           :x:
-  into register                                                                                                                
+  into register
 
   Search for debugprint      :+1:              :x:           :x:               :x:            :x:                :x:           :x:
-  lines using fzf-lua,                                                                                                         
-  telescope.nvim or                                                                                                            
-  snacks.nvim                                                                                                                  
+  lines using fzf-lua,
+  telescope.nvim or
+  snacks.nvim
 
   Search for debugprint      :+1:              :x:           :x:               :x:            :x:                :x:           :x:
-  lines and populate                                                                                                           
-  quickfix list                                                                                                                
+  lines and populate
+  quickfix list
 
   Extra visual emphasis of   :+1: Highlights   :+1: Flashes  :+1: status line  :x:            :x:                :x:           :x:
-  log statements             inserted lines    to highlight  counter,                                                          
-                                               lines on      signcolumn,                                                       
-                                               insertion     line-highlight,                                                   
-                                                             scrollbar                                                         
+  log statements             inserted lines    to highlight  counter,
+                                               lines on      signcolumn,
+                                               insertion     line-highlight,
+                                                             scrollbar
 
   Can insert logs in batches :+1: (using       :+1:          :x:               :x:            :x:                :x:           :x:
-                             registers)                                                                                        
+                             registers)
 
   Log watcher mechanism      :x:               :+1:          :x:               :x:            :x:                :x:           :x:
 
   Dynamic filetype           :+1:              :x:           :x:               :x:            :x:                :x:           :x:
-  configuration/log                                                                                                            
-  templates                                                                                                                    
+  configuration/log
+  templates
 
   Completely customizable    :x:               :+1:          :+1:              :+1:           :x:                :x:           :x:
-  log templates                                                                                                                
+  log templates
 
   Built-in support for:      -                 -             -                 -              -                  -             -
 
