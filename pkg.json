@@ -1,0 +1,8 @@
+{
+  "name": "debugprint.nvim",
+  "description": "A Neovim plugin that simplifies debugging by inserting language-specific debug print statements.",
+  "version": "7.1.1",
+  "engines": {
+    "nvim": ">=0.11.0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "include-component-in-tag": false,
+  "packages": {
+    ".": {
+      "release-type": "simple",
+      "extra-files": [
+        {
+          "type": "json",
+          "path": "pkg.json",
+          "jsonpath": "$.version"
+        }
+      ]
+    }
+  }
+}
